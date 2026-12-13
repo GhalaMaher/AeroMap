@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#006937" />
+  <meta name="description" content="AeroMap indoor navigation for academy buildings, floors and rooms." />
+  <title>AeroMap Maps | Saudia Academy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+
+  <section id="splashView" class="view active splash-view aeromap-intro" aria-label="AeroMap introduction">
+    <div class="intro-stage">
+      <div class="intro-glow" aria-hidden="true"></div>
+      <div class="intro-flight" aria-hidden="true">
+        <svg class="intro-route" viewBox="0 0 900 180" preserveAspectRatio="none"><path d="M 38 90 C 250 10, 650 10, 862 90" /></svg>
+        <div class="intro-pin intro-pin-start"><svg viewBox="0 0 70 90"><defs><linearGradient id="introPinBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ca6e3"/><stop offset=".48" stop-color="#17457f"/><stop offset="1" stop-color="#08284f"/></linearGradient></defs><path d="M35 3C17 3 5 17 5 34c0 21 30 50 30 50s30-29 30-50C65 17 53 3 35 3Z" fill="url(#introPinBlue)"/><circle cx="35" cy="33" r="14" fill="#fff"/></svg></div>
+        <div class="intro-pin intro-pin-end"><svg viewBox="0 0 70 90"><path d="M35 3C17 3 5 17 5 34c0 21 30 50 30 50s30-29 30-50C65 17 53 3 35 3Z" fill="#17457f"/><circle cx="35" cy="33" r="14" fill="#fff"/></svg></div>
+        <div class="intro-plane"><svg viewBox="0 0 200 200"><defs><linearGradient id="introPlaneBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ca6e3"/><stop offset=".38" stop-color="#17477f"/><stop offset="1" stop-color="#061d3b"/></linearGradient></defs><path d="M18 99C48 91 80 82 120 76l49-8c12-2 21 4 21 10s-9 11-21 12l-48 4c-38 4-73 9-103 11Z" fill="url(#introPlaneBody)"/><path d="M91 83 75 20c-2-7 2-11 7-5l30 61Z" fill="url(#introPlaneBody)"/><path d="m103 94-21 65c-2 7 3 9 7 3l32-64Z" fill="url(#introPlaneBody)"/><path d="M42 91 25 58c-2-4 1-6 5-3l27 28Z" fill="#123d70"/><path d="m43 104-17 31c-2 4 1 6 5 3l27-28Z" fill="#123d70"/></svg></div>
+      </div>
+      <div class="intro-wordmark"><h1>Aero<span>Map</span></h1><p>SAUDIA ACADEMY</p><small>INDOOR NAVIGATION</small></div>
+      <div class="intro-progress"><span></span></div>
+    </div>
+  </section>
+
+  <section id="buildingSelectView" class="view building-select-view" aria-label="Choose an academy building" hidden>
+    <div class="building-select-shell">
+      <header class="building-select-header">
+        <div class="building-select-brand"><span class="building-brand-mark">✈</span><div><b>Aero<span>Map</span></b><small>SAUDIA ACADEMY · INDOOR NAVIGATION</small></div></div>
+        <p class="eyebrow">WELCOME TO THE ACADEMY</p>
+        <h1>Choose your building</h1>
+        <p class="building-select-subtitle">Choose a campus building. AMT School opens directly in Model 2.</p>
+      </header>
+      <div class="building-choice-grid">
+        <button class="building-choice-card" type="button" data-campus-choice="fotb">
+          <span class="building-choice-icon">🏢</span><span class="building-choice-code">FOTB</span>
+          <strong>Operations Building</strong><small>مبنى العمليات</small><span class="building-choice-arrow">Explore building <b>→</b></span>
+        </button>
+        <button class="building-choice-card" type="button" data-campus-choice="fstb">
+          <span class="building-choice-icon">🛡️</span><span class="building-choice-code">FSTB</span>
+          <strong>Safety Building</strong><small>مبنى السلامة</small><span class="building-choice-arrow">Explore building <b>→</b></span>
+        </button>
+        <button class="building-choice-card" type="button" data-campus-choice="ifs">
+          <span class="building-choice-icon">✈️</span><span class="building-choice-code">IFS</span>
+          <strong>Hospitality Building</strong><small>مبنى الضيافة</small><span class="building-choice-arrow">Explore building <b>→</b></span>
+        </button>
+        <button class="building-choice-card building-choice-card-wide" type="button" data-campus-choice="psaa">
+          <span class="building-choice-icon">🎓</span><span class="building-choice-code">PSAA</span>
+          <strong>AMT School · Model 2</strong><small>المدرسة – مخططات الدور الأرضي والأول</small><span class="building-choice-arrow">Open school maps <b>→</b></span>
+        </button>
+      </div>
+      <footer class="building-select-footer">AeroMap · Smart indoor wayfinding</footer>
+    </div>
+  </section>
+
+  <section id="amtMapView" class="view amt-map-view" aria-label="AMT School maps" hidden>
+    <header class="amt-topbar">
+      <div class="amt-brand"><span class="amt-brand-mark">✈</span><span><b>Aero<span>Map</span></b><small>SAUDIA ACADEMY · INDOOR NAVIGATION</small></span></div>
+      <button type="button" class="amt-back-btn" id="amtBackBtn"><span aria-hidden="true">↩</span> Exit to buildings</button>
+    </header>
+    <main class="amt-page-container">
+      <div class="amt-page-intro">
+        <div><p class="amt-kicker">SMART WAYFINDING · MODEL 2</p><h1>AMT School</h1><p>Select a floor and section, or search for a room to view it on the school map.</p></div>
+        <span class="amt-location-chip">🎓 <b>PSAA Campus</b></span>
+      </div>
+      <div class="amt-map-layout">
+        <aside class="amt-controls-card">
+          <div class="amt-control-heading"><span class="amt-control-icon">⌖</span><div><b>Map controls</b><small>Choose where to explore</small></div></div>
+          <div class="amt-floor-block"><label>SELECT FLOOR</label><div class="amt-floor-tabs" role="group" aria-label="Choose floor">
+            <button type="button" class="active" data-amt-floor="ground">Ground Floor</button>
+            <button type="button" data-amt-floor="first">First Floor</button>
+          </div></div>
+          <div class="amt-map-toolbar">
+            <div><h2 id="amtFloorTitle">Ground Floor</h2><p id="amtViewHint">Complete floor plan</p></div>
+            <div class="amt-toolbar-actions"><button type="button" id="amtShowFull" class="amt-full-btn active">Full floor map</button><button type="button" id="amtBackToAreas" class="amt-full-btn" hidden>Back to sections</button></div>
+          </div>
+          <div class="amt-section-block"><label>SECTIONS</label><div id="amtAreaChoices" class="amt-area-choices" aria-label="Choose area"></div></div>
+          <div class="amt-search-wrap">
+            <label for="amtRoomSearch">FIND A ROOM</label>
+            <div class="amt-search-box"><input id="amtRoomSearch" type="search" placeholder="Search room code or name" autocomplete="off"><button id="amtSearchClear" type="button" aria-label="Clear search">Clear</button></div>
+            <div id="amtSearchResults" class="amt-search-results" role="listbox" aria-label="Search results"></div>
+          </div>
+          <div class="amt-help-note"><span>ⓘ</span><p>Choose a section to zoom in, or select <b>Full floor map</b> to return to the complete layout.</p></div>
+        </aside>
+        <section class="amt-map-card" aria-label="School floor map">
+          <div class="amt-map-card-header"><div><span class="amt-map-live-dot"></span><b>Interactive floor plan</b><small id="amtMapCardFloor">Ground Floor · AMT School</small></div><span class="amt-map-model-tag">MODEL 2</span></div>
+          <div class="amt-image-panel"><div class="amt-map-frame" id="amtMapFrame"><img id="amtMapImage" src="assets/amt/ground_full.jpg" alt="AMT School ground floor complete map"><svg id="amtRouteOverlay" class="amt-route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="amtRouteUnderlay" points=""/><polyline id="amtRouteLine" points=""/><circle id="amtRouteDot" cx="0" cy="0" r="1.15"/></svg><div id="amtYouMarker" class="amt-you-marker">YOU ARE HERE</div><div id="amtPlaneMarker" class="amt-plane-marker" aria-label="Tracking aircraft">✈</div></div></div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <section id="authView" class="view auth-view" aria-hidden="true" hidden>
+    <div class="auth-art">
+      <div class="auth-logo"><div class="mark-symbol"><span class="wings">✈</span></div><div><b>Aero<span>Map</span></b><small>Saudi Academy</small></div></div>
+      <div class="auth-copy"><p class="eyebrow">SMART · CONNECTED · SEAMLESS</p><h1>Your academy journey,<br><span>all in one place.</span></h1><p>Create your account once, then return anytime to your personalized dashboard, navigation, access pass and AeroBot.</p><div class="auth-features"><div>🗺️<b>Indoor Navigation</b><small>Rooms 1–51</small></div><div>🤖<b>AeroBot</b><small>Personalized help</small></div><div>🪪<b>Digital Access</b><small>Role-based pass</small></div></div></div>
+      <div class="auth-plane-art">✈</div>
+    </div>
+    <div class="auth-panel-wrap"><div class="auth-panel">
+      <div class="auth-tabs"><button id="loginTab" class="active" type="button">Login</button><button id="registerTab" type="button">Create Account</button></div>
+      <div id="loginPane" class="auth-pane active"><p class="eyebrow">WELCOME BACK</p><h2>Login to AeroMap</h2><p>Use the email and password you registered before.</p>
+        <form id="loginForm" class="auth-form"><label>Email<div class="auth-input">✉<input id="loginEmail" type="email" placeholder="name@email.com" required></div></label><label>Password<div class="auth-input">●<input id="loginPassword" type="password" minlength="6" placeholder="Your password" required><button type="button" data-toggle="loginPassword">Show</button></div></label><div class="auth-options"><label><input id="rememberMe" type="checkbox" checked> Remember me</label><button id="forgotPasswordBtn" type="button">Forgot password?</button></div><button class="primary-btn" type="submit">Login →</button></form>
+        <div class="auth-divider"><span>New to AeroMap?</span></div><button id="goRegisterBtn" class="secondary-auth-btn" type="button">Create a new account</button>
+      </div>
+      <div id="registerPane" class="auth-pane"><p class="eyebrow">NEW USER</p><h2>Create your account</h2><p>Your role and profile will be stored for your next login.</p>
+        <form id="registerForm" class="auth-form"><label>Full name<div class="auth-input">◎<input id="registerName" type="text" placeholder="Your full name" required></div></label><label>Email<div class="auth-input">✉<input id="registerEmail" type="email" placeholder="name@email.com" required></div></label><label>Password<div class="auth-input">●<input id="registerPassword" type="password" minlength="6" placeholder="At least 6 characters" required><button type="button" data-toggle="registerPassword">Show</button></div></label><label>Confirm password<div class="auth-input">✓<input id="registerConfirmPassword" type="password" minlength="6" placeholder="Repeat password" required><button type="button" data-toggle="registerConfirmPassword">Show</button></div></label><label class="policy"><input type="checkbox" required> I agree to the privacy and access policy.</label><button class="primary-btn" type="submit">Create Account →</button></form>
+        <div class="auth-divider"><span>Already registered?</span></div><button id="goLoginBtn" class="secondary-auth-btn" type="button">Back to login</button>
+      </div>
+    </div><p class="storage-note">🔒 Prototype login: accounts are saved in this browser on this device.</p></div>
+  </section>
+
+  <!-- Welcome / Role Selection -->
+  <section id="welcomeView" class="view welcome-view">
+    <div class="brand-bar">
+      <button class="language-btn" id="languageBtn" type="button">English</button>
+      <div class="mini-status"><span></span> Smart campus online</div>
+    </div>
+
+    <div class="welcome-layout">
+      <div class="welcome-copy">
+        <div class="academy-mark" aria-label="Saudi Academy">
+          <div class="mark-symbol">
+            <span class="palm">♜</span>
+            <span class="wings">✈</span>
+          </div>
+          <div>
+            <strong>Saudi Academy</strong>
+            <small>Smart Learning Campus</small>
+          </div>
+        </div>
+
+        <p class="eyebrow">SMART · CONNECTED · SEAMLESS</p>
+        <h1>Aero<span>Map</span></h1>
+        <p class="hero-description">
+          One intelligent portal for training, work, visits, campus navigation,
+          security access, appointments and AI assistance.
+        </p>
+
+        <div class="hero-pills">
+          <span>AI Assistant</span>
+          <span>Indoor Navigation</span>
+          <span>Secure Access</span>
+        </div>
+      </div>
+
+      <div class="role-panel">
+        <div class="panel-heading">
+          <span class="step-badge">01</span>
+          <div>
+            <h2>Who are you joining as?</h2>
+            <p>Choose your category and AeroMap will build the right experience for you.</p>
+          </div>
+        </div>
+
+        <div class="role-grid">
+          <button class="role-card" data-role="coop" type="button">
+            <span class="role-icon">🎓</span>
+            <span class="role-title">COOP Trainee</span>
+            <span class="role-subtitle">University COOP journey and supervisor tracking</span>
+            <span class="role-arrow">↗</span>
+          </button>
+
+          <button class="role-card" data-role="tamheer" type="button">
+            <span class="role-icon">🚀</span>
+            <span class="role-title">Tamheer Trainee</span>
+            <span class="role-subtitle">Tamheer development, milestones and mentor support</span>
+            <span class="role-arrow">↗</span>
+          </button>
+
+          <button class="role-card" data-role="employee" type="button">
+            <span class="role-icon">💼</span>
+            <span class="role-title">Employee</span>
+            <span class="role-subtitle">Daily services, meetings, tasks and access</span>
+            <span class="role-arrow">↗</span>
+          </button>
+
+          <button class="role-card" data-role="visitor" type="button">
+            <span class="role-icon">🪪</span>
+            <span class="role-title">Visitor</span>
+            <span class="role-subtitle">Fast visit registration, digital pass and directions</span>
+            <span class="role-arrow">↗</span>
+          </button>
+        </div>
+
+        <p class="privacy-note">🔒 Your information is used only to personalize your campus experience.</p>
+        <button class="existing-login-btn" id="existingUserLoginBtn" type="button">Already have an account? Login</button>
+      </div>
+    </div>
+
+    <div class="runway-art" aria-hidden="true">
+      <div class="sky-lines"></div>
+      <div class="tower"></div>
+      <div class="academy-building"></div>
+      <div class="airplane">✈</div>
+      <div class="ground-wave"></div>
+    </div>
+  </section>
+
+  <!-- Profile / Data Collection -->
+  <section id="profileView" class="view profile-view">
+    <header class="simple-header">
+      <button class="back-btn" id="backToRoles" type="button">←</button>
+      <div class="header-brand"><b>Aero</b><span>Sync</span></div>
+      <div class="secure-chip">● Secure onboarding</div>
+    </header>
+
+    <main class="profile-shell">
+      <aside class="profile-aside">
+        <p class="eyebrow">PERSONALIZED ENTRY</p>
+        <h2 id="profileRoleTitle">COOP Trainee</h2>
+        <p id="profileRoleDescription">Tell us a few details to prepare your dashboard.</p>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span>Profile setup</span>
+            <b id="profileProgress">25%</b>
+          </div>
+          <div class="progress-track"><i id="profileProgressBar"></i></div>
+          <small>Fields marked with * are required.</small>
+        </div>
+
+        <div class="benefit-list" id="benefitList"></div>
+      </aside>
+
+      <form id="profileForm" class="profile-form">
+        <div class="form-title">
+          <span class="step-badge">02</span>
+          <div>
+            <h2>Your information</h2>
+            <p>We will use it to show the right services and data.</p>
+          </div>
+        </div>
+
+        <div id="dynamicFields" class="form-grid"></div>
+
+        <label class="consent-row">
+          <input type="checkbox" id="consentCheckbox" required />
+          <span>I confirm that the information is correct and agree to the academy access policy.</span>
+        </label>
+
+        <button class="primary-btn" type="submit">
+          Enter my AeroMap dashboard <span>→</span>
+        </button>
+      </form>
+    </main>
+  </section>
+
+  <!-- Main App -->
+  <section id="appView" class="view app-view">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-plane">✈</div>
+        <div><b>Aero</b><span>Sync</span><small>Saudi Academy</small></div>
+      </div>
+
+      <div class="user-mini">
+        <div class="avatar" id="avatarInitials">JA</div>
+        <div>
+          <b id="sidebarUserName">User Name</b>
+          <small id="sidebarUserRole">COOP Trainee</small>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard" type="button"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="navigation" type="button"><span>➤</span> Indoor Navigation</button>
+        <button class="nav-item" id="mapsSiteBtn" type="button"><span>🗺️</span> AeroMap Maps</button>
+        <button class="nav-item" data-page="appointments" type="button"><span>▣</span> Appointments</button>
+        <button class="nav-item" data-page="security" type="button"><span>◆</span> Security & Access</button>
+        <button class="nav-item" data-page="tasks" type="button"><span>✓</span> My Tasks</button>
+        <button class="nav-item" data-page="profile" type="button"><span>◎</span> My Profile</button>
+      </nav>
+
+      <div class="sidebar-help">
+        <span>🤖</span>
+        <b>Need help?</b>
+        <small>Ask AeroBot anything.</small>
+        <button id="sidebarChatBtn" type="button">Open assistant</button>
+      </div>
+
+      <button class="logout-btn" id="logoutBtn" type="button" hidden>↩ Logout</button>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn" type="button">☰</button>
+        <div>
+          <p class="topbar-kicker" id="todayText"></p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="notificationBtn" type="button" title="Notifications">🔔<i>3</i></button>
+          <button class="chat-launch" id="topChatBtn" type="button">🤖 Ask AeroBot</button>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- Dashboard -->
+        <section class="app-page active" id="dashboardPage">
+          <div class="welcome-banner">
+            <div>
+              <p class="eyebrow">WELCOME BACK</p>
+              <h1 id="welcomeUser">Good morning, Joud</h1>
+              <p id="roleSummary">Your cooperative training journey is on track.</p>
+              <div class="banner-actions">
+                <button class="light-btn" data-open-page="navigation" type="button">Navigate campus</button>
+                <button class="ghost-btn" data-open-page="tasks" type="button">View my tasks</button>
+              </div>
+            </div>
+            <div class="banner-visual">
+              <div class="radar"></div>
+              <span class="banner-plane">✈</span>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="dashboard-grid">
+            <section class="content-card quick-card">
+              <div class="card-heading">
+                <div><p class="eyebrow">FAST ACCESS</p><h3>Quick services</h3></div>
+              </div>
+              <div class="quick-grid" id="quickGrid"></div>
+            </section>
+
+            <section class="content-card schedule-card">
+              <div class="card-heading">
+                <div><p class="eyebrow">TODAY</p><h3>Schedule</h3></div>
+                <button class="text-btn" data-open-page="appointments" type="button">View all</button>
+              </div>
+              <div id="scheduleList" class="schedule-list"></div>
+            </section>
+          </div>
+
+          <section class="content-card progress-section">
+            <div class="card-heading">
+              <div><p class="eyebrow">MY JOURNEY</p><h3 id="journeyTitle">Training progress</h3></div>
+              <span class="live-chip">● Live</span>
+            </div>
+            <div id="journeyContent"></div>
+          </section>
+        </section>
+
+        <!-- Indoor Navigation -->
+        <section class="app-page" id="navigationPage">
+          <div class="page-intro">
+            <div>
+              <p class="eyebrow">SMART WAYFINDING</p>
+              <h1>Indoor Navigation</h1>
+              <p>Search any room by code or name, choose a floor and follow the highlighted route.</p>
+            </div>
+            <div class="navigation-page-actions"><div class="location-chip" id="buildingStatusChip">📍 Building 1</div><button class="map-exit-btn" id="mapExitToBuildings" type="button" aria-label="Exit map and return to building selection">↩ Exit to buildings</button></div>
+          </div>
+
+          <div class="navigation-layout">
+            <aside class="map-controls">
+              <div class="map-search-box">
+                <label for="roomSearch">Where do you want to go?</label>
+                <div class="search-input">
+                  <span>⌕</span>
+                  <input id="roomSearch" type="search" placeholder="Search room code or room name" autocomplete="off" />
+                </div>
+                <div id="roomSuggestions" class="room-suggestions"></div>
+              </div>
+<div class="campus-selector">
+  <div class="map-model-selector">
+    <span>Map model</span>
+    <select id="mapModelSelector" aria-label="Select map model">
+      <option value="original">Model 1 · Current maps</option>
+      <option value="new">Model 2 · Updated floor plans</option>
+    </select>
+  </div>
+  <div class="building-selector">
+    <span>Building</span>
+    <select id="buildingSelector" aria-label="Select building">
+      <option value="b1">FOTB · Operations Building</option>
+      <option value="b2">FSTB · Safety Building</option>
+      <option value="b3">IFS · Hospitality Building</option>
+    </select>
+  </div>
+  <div class="floor-selector" id="floorSelector">
+    <span>Floor</span>
+    <div id="floorButtons" class="floor-buttons"></div>
+  </div>
+</div>
+
+              <div class="route-card" id="routeCard">
+                <div class="route-head">
+                  <span class="route-icon">➤</span>
+                  <div>
+                    <small>Destination</small>
+                    <b id="routeDestination">Choose a room</b>
+                  </div>
+                </div>
+                <div class="route-metrics">
+                  <div><b id="routeDistance">—</b><small>distance</small></div>
+                  <div><b id="routeTime">—</b><small>walking time</small></div>
+                </div>
+                <button id="startRouteBtn" class="primary-btn compact" type="button" disabled hidden>Start navigation</button>
+              </div>
+
+              <div class="nearby-card">
+                <div class="nearby-heading"><h4>Nearby places</h4><small id="nearbyFloorLabel">Building 1 · Ground Floor</small></div>
+                <div id="nearbyPlacesList" class="nearby-places-list" aria-live="polite"></div>
+              </div>
+            </aside>
+
+            <div class="map-card">
+              <div class="map-toolbar">
+                <div>
+                  <b>Academy interactive map</b>
+                  <small id="mapStatus">Floor 1 · Live indoor positioning</small>
+                </div>
+                <div class="map-emergency-controls">
+                  <button id="emergencyBtn" class="emergency-map-btn active" type="button" aria-pressed="true">⚠ Emergency exits ON</button>
+                </div>
+                <div class="map-tool-buttons">
+                  <button id="zoomOutBtn" type="button">−</button>
+                  <button id="resetMapBtn" type="button">⌂</button>
+                  <button id="zoomInBtn" type="button">+</button>
+                </div>
+                <div class="map-advanced-tools" aria-label="Advanced map tools">
+                  <button id="mapGpsBtn" type="button" title="Use device location">📍 GPS</button>
+                  <button id="mapFullscreenBtn" type="button" title="Fullscreen map">⛶</button>
+                  <button id="mapFitBtn" type="button" title="Fit map to screen">⤢</button>
+                  <button id="mapMeasureBtn" type="button" title="Measure distance">↔</button>
+                  <button id="mapScreenshotBtn" type="button" title="Save map view">▣</button>
+                </div>
+              </div>
+
+              <div class="map-viewport" id="mapViewport">
+                <div id="mapInteractionHint" class="map-interaction-hint" aria-live="polite">Drag to move · Wheel / pinch to zoom</div>
+                <div id="mapMeasurePanel" class="map-measure-panel" hidden>
+                  <b>Distance measurement</b>
+                  <span id="mapMeasureValue">Click two points on the map</span>
+                  <button id="mapMeasureClear" type="button">Clear</button>
+                </div>
+                <div class="map-stage" id="mapStage">
+                  <img id="floorMapImage" src="assets/floor1.png" alt="Floor 1 academy floor map" draggable="false" />
+                  <div class="emergency-exit-layer" id="emergencyExitLayer" aria-label="Emergency exits"></div>
+                  <!-- IMPORTANT: navigation overlays live INSIDE the same transformed stage as the map image.
+                       This guarantees the yellow corridor, route, GPS marker and destination move together. -->
+                  <svg class="route-overlay" id="routeOverlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <defs>
+                      <filter id="glow">
+                        <feGaussianBlur stdDeviation="5" result="blur"/>
+                        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                    </defs>
+                    <polyline id="routeUnderlay" points="" /><polyline id="routeLine" points="" /><g id="routeArrows"></g><circle id="routeDot" cx="0" cy="0" r="1.8" />
+                    <g id="destinationSvgMarker" class="destination-svg-marker" aria-label="Destination"><circle class="destination-pin" cx="0" cy="0" r="2.2"></circle><circle class="destination-pin-core" cx="0" cy="0" r="0.75"></circle><text id="markerLabelSvg" x="0" y="-3.4" text-anchor="middle">Room</text><text id="markerNameSvg" x="0" y="-6.1" text-anchor="middle">Destination</text></g>
+                  </svg>
+                  <div class="you-marker" id="youMarker"><span>✈</span><b>You are here</b></div>
+                  <div class="assembly-point-marker" id="assemblyPointMarker" aria-label="Assembly point at X-marked elevator" title="Assembly point · X-marked elevator"><span>✚</span><b>نقطة التجمع</b></div>
+                </div>
+              </div>
+
+              <div class="map-legend">
+                <span><i class="legend-you"></i> Your location</span>
+                
+                <span><i class="legend-destination"></i> Destination</span>
+                <span class="map-source">Map based on the uploaded academy floor plan.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Appointments -->
+        <section class="app-page" id="appointmentsPage">
+          <div class="page-intro">
+            <div><p class="eyebrow">PLAN YOUR DAY</p><h1>Appointments</h1><p>Book and manage academy services in one place.</p></div>
+            <button id="newAppointmentBtn" class="primary-btn compact" type="button">＋ New appointment</button>
+          </div>
+          <div class="appointments-grid" id="appointmentsGrid"></div>
+        </section>
+
+        <!-- Security -->
+        <section class="app-page" id="securityPage">
+          <div class="page-intro">
+            <div><p class="eyebrow">SAFE CAMPUS</p><h1>Security & Access</h1><p>Your digital access pass and campus safety tools.</p></div>
+            <span class="security-online">● Security systems online</span>
+          </div>
+
+          <div class="security-grid">
+            <section class="digital-pass">
+              <div class="pass-top">
+                <div class="academy-mark small">
+                  <div class="mark-symbol"><span class="wings">✈</span></div>
+                  <div><strong>Saudi Academy</strong><small>Digital Access</small></div>
+                </div>
+                <span id="passRole">COOP</span>
+              </div>
+              <div class="pass-user">
+                <div class="pass-photo" id="passInitials">JA</div>
+                <div><small>Access holder</small><h3 id="passName">Joud Aljohani</h3><p id="passId">ID: COOP-2026-001</p></div>
+              </div>
+              <div class="qr-code" aria-label="Demo QR code">
+                <div id="qrPattern"></div>
+              </div>
+              <div class="pass-footer">
+                <div><small>Status</small><b>● Active</b></div>
+                <div><small>Valid today</small><b id="passDate">27 Jul 2026</b></div>
+              </div>
+            </section>
+
+            <section class="content-card access-panel">
+              <div class="card-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h3>Today’s access</h3></div></div>
+              <div class="access-status"><span>✓</span><div><b>Campus access approved</b><p>You can enter through Gate A and the Training Building entrance.</p></div></div>
+              <div class="access-list">
+                <div><span>🏢</span><div><b>Training Building</b><small>07:00 – 17:00</small></div><i>Allowed</i></div>
+                <div><span>📚</span><div><b>Learning Center</b><small>08:00 – 16:00</small></div><i>Allowed</i></div>
+                <div><span>🛠️</span><div><b>Restricted Operations</b><small>Escort required</small></div><i class="restricted">Restricted</i></div>
+              </div>
+            </section>
+
+            <section class="content-card emergency-panel">
+              <div class="card-heading"><div><p class="eyebrow">SAFETY</p><h3>Emergency assistance</h3></div></div>
+              <p>Use these actions only when immediate campus support is needed.</p>
+              <div class="emergency-actions">
+                <button type="button" data-emergency="Security"><span>🛡️</span> Call security</button>
+                <button type="button" data-emergency="Medical"><span>✚</span> Medical support</button>
+                <button type="button" data-open-page="navigation"><span>⇱</span> Nearest exit</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Tasks -->
+        <section class="app-page" id="tasksPage">
+          <div class="page-intro">
+            <div><p class="eyebrow">STAY ON TRACK</p><h1 id="tasksTitle">My Tasks</h1><p id="tasksSubtitle">Track your assigned work and milestones.</p></div>
+            <button id="addTaskBtn" class="primary-btn compact" type="button">＋ Add task</button>
+          </div>
+          <div class="task-board" id="taskBoard"></div>
+        </section>
+
+        <!-- Profile -->
+        <section class="app-page" id="profilePage">
+          <div class="page-intro">
+            <div><p class="eyebrow">YOUR AEROMAP IDENTITY</p><h1>My Profile</h1><p>Review the information used to personalize your portal.</p></div>
+            <button id="editProfileBtn" class="primary-btn compact" type="button">Edit profile</button>
+          </div>
+          <div class="profile-display" id="profileDisplay"></div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <!-- Chatbot -->
+  <div class="chatbot" id="chatbot" aria-hidden="true">
+    <div class="chat-header">
+      <div class="bot-avatar">✈</div>
+      <div><b>AeroBot</b><small><i></i> Online · Campus AI Assistant</small></div>
+      <button id="closeChatBtn" type="button">×</button>
+    </div>
+    <div class="chat-context" id="chatContext">Personalized for your role</div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-suggestions" id="chatSuggestions"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Ask about rooms, access, tasks..." autocomplete="off" />
+      <button type="submit">➤</button>
+    </form>
+  </div>
+  <button class="floating-chat" id="floatingChatBtn" type="button" aria-label="Open AeroBot">🤖<span>Ask AeroBot</span></button>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" type="button">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
